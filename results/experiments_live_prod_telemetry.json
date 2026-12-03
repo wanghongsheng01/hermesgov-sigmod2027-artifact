@@ -1,6 +1,5 @@
 {
   "collected_at": "2026-11-24 17:07:09 CST",
-  "en1_ip": "172.18.219.239",
   "gov_mysql_exact_counts": {
     "asset_table_snapshot": 4178,
     "atomic_metric_pilot_config": 1,

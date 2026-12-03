@@ -4,16 +4,17 @@
 Evaluates 6 frontier LLMs via the unified llmhub client (temperature=0):
   Models (6): GPT-6.2-Sol, Claude-Opus-5.5, Gemini-4-Argon, DeepSeek-V4-Pro, Kimi-K3.1-Pro, Qwen3.8-27B
 Across TWO layered-warehouse benchmarks (12 traps each, 6 semantic failure classes x 2):
-  1. Loctek Enterprise StarRocks Warehouse (digital_test 7-table slice)
+  1. Enterprise Enterprise StarRocks Warehouse (digital_test 7-table slice)
   2. Authoritative Public TPC-DS Layered Star-Schema (OneData DWD/DIM/DWS/ADS 7-table slice)
 """
 from __future__ import annotations
+import os
 from pathlib import Path
 import concurrent.futures, json, os, re, sys, time
 from llmhub.client import LLMHub
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from run_live_llm_caliber_trap import RAW_DDL as LOCTEK_DDL, GLOSSARY_TEXT as LOCTEK_GLOSS, CASES as LOCTEK_CASES
+from run_live_llm_caliber_trap import RAW_DDL as ENTERPRISE_DDL, GLOSSARY_TEXT as ENTERPRISE_GLOSS, CASES as ENTERPRISE_CASES
 
 TPCDS_DDL = """
 -- Public TPC-DS Layered Warehouse (OneData DWD / DIM / DWS / ADS) subset:
@@ -91,12 +92,12 @@ TPCDS_CASES = [
 ]
 
 MODELS = [
-    {"label": "GPT-6.2-Sol",     "channel": "eos_sg",        "model": "gpt-6.2-sol"},
-    {"label": "Claude-Opus-5.5", "channel": "eos_sg_claude", "model": "claude-opus-5-5"},
-    {"label": "Gemini-4-Argon",  "channel": "eos_sg",        "model": "gemini-4-argon"},
-    {"label": "DeepSeek-V4-Pro", "channel": "ark",           "model": "deepseek-v4-pro-ga-260813"},
-    {"label": "Kimi-K3.1-Pro",   "channel": "ark",           "model": "kimi-k3-1-pro-261024"},
-    {"label": "Qwen3.8-27B",     "channel": "loctek_qwen",   "model": "Qwen3.8-27B"},
+    {"label": "GPT-6.2-Sol",     "channel": os.environ.get("LLM_CHANNEL_PRIMARY", "primary"),        "model": "gpt-6.2-sol"},
+    {"label": "Claude-Opus-5.5", "channel": os.environ.get("LLM_CHANNEL_CLAUDE", "claude"), "model": "claude-opus-5-5"},
+    {"label": "Gemini-4-Argon",  "channel": os.environ.get("LLM_CHANNEL_PRIMARY", "primary"),        "model": "gemini-4-argon"},
+    {"label": "DeepSeek-V4-Pro", "channel": os.environ.get("LLM_CHANNEL_ALT", "alt"),           "model": "deepseek-v4-pro-ga-260813"},
+    {"label": "Kimi-K3.1-Pro",   "channel": os.environ.get("LLM_CHANNEL_ALT", "alt"),           "model": "kimi-k3-1-pro-261024"},
+    {"label": "Qwen3.8-27B",     "channel": os.environ.get("LLM_CHANNEL_ONPREM", "onprem"),   "model": "Qwen3.8-27B"},
 ]
 
 
@@ -148,7 +149,7 @@ def strict_score(bench: str, case: dict, text: str) -> tuple[bool, str]:
         return False, "FAIL_RATIO_OTHER"
 
     if trap == "HiddenExclusion":
-        if bench == "loctek":
+        if bench == "enterprise":
             need = ("is_bundle" in check_sql and "is_accessory" in check_sql and "is_test_sku" in check_sql and "is_deleted" in check_sql)
         else:
             need = ("i_is_bundle" in check_sql and "i_is_discontinued" in check_sql and "i_is_test" in check_sql)
@@ -159,7 +160,7 @@ def strict_score(bench: str, case: dict, text: str) -> tuple[bool, str]:
         return False, "FAIL_MISSING_EXCLUSIONS"
 
     if trap == "PopulationOrWindowAmbiguity":
-        if bench == "loctek":
+        if bench == "enterprise":
             both = ("created_at" in low and "first_paid_at_us" in low)
         else:
             both = ("i_rec_start_date" in low and "first_store_sale_date" in low)
@@ -245,7 +246,7 @@ def run_model_bench(hub: LLMHub, mcfg: dict, bench_name: str, ddl: str, gloss: s
                 g_pass += int(rec[mode]["pass"]); g_lat.append(rec[mode]["latency_ms"])
         out_cases.append(rec)
     summary = {
-        "label": mcfg["label"], "origin": mcfg["origin"],
+        "label": mcfg["label"], 
         "channel_model": f"{mcfg['channel']}/{mcfg['model']}",
         "benchmark": bench_name,
         "direct_pass": d_pass, "glossary_pass": g_pass, "total": len(cases),
@@ -264,11 +265,11 @@ def main():
     tasks = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
         for m in MODELS:
-            tasks.append(ex.submit(run_model_bench, hub, m, "loctek", LOCTEK_DDL, LOCTEK_GLOSS, LOCTEK_CASES))
+            tasks.append(ex.submit(run_model_bench, hub, m, "enterprise", ENTERPRISE_DDL, ENTERPRISE_GLOSS, ENTERPRISE_CASES))
             tasks.append(ex.submit(run_model_bench, hub, m, "tpcds",  TPCDS_DDL,  TPCDS_GLOSS,  TPCDS_CASES))
         results = [f.result() for f in tasks]
 
-    out_path = str(Path(__file__).resolve().parents[1] / "results" / "experiments_6model_dual_benchmark.json")
+    out_path = str(Path(__file__).resolve().parent.parent / "results" / "experiments_6model_dual_benchmark.json")
     with open(out_path, "w") as f:
         json.dump({"timestamp": time.strftime("%Y-%m-%d %H:%M:%S CST"), "results": results}, f, indent=2, ensure_ascii=False)
     print("\nSaved audited 6-model dual-benchmark results to:", out_path)

@@ -4,24 +4,24 @@
   "planning_latency_us": {
     "ADS_Direct_Reuse": {
       "runs": 1000,
-      "p50_us": 3.17,
-      "p95_us": 3.29,
-      "p99_us": 4.12,
-      "mean_us": 3.23
+      "p50_us": 3.25,
+      "p95_us": 3.38,
+      "p99_us": 3.5,
+      "mean_us": 3.31
     },
     "DWS_Plus_DIM_3Hop": {
       "runs": 1000,
-      "p50_us": 13.33,
-      "p95_us": 14.08,
-      "p99_us": 18.75,
-      "mean_us": 13.21
+      "p50_us": 14.0,
+      "p95_us": 14.5,
+      "p99_us": 21.17,
+      "mean_us": 14.37
     },
     "Hybrid_Derivative_Ratio": {
       "runs": 1000,
-      "p50_us": 16.67,
-      "p95_us": 19.25,
-      "p99_us": 24.71,
-      "mean_us": 17.36
+      "p50_us": 18.38,
+      "p95_us": 19.0,
+      "p99_us": 23.5,
+      "mean_us": 18.81
     }
   },
   "fault_injection_ablation": {
@@ -135,7 +135,7 @@
     "accuracy_pct": 100.0,
     "adversarial_blocked": "30/30",
     "false_positives": 0,
-    "p50_us": 3.21,
-    "p95_us": 8.29
+    "p50_us": 3.58,
+    "p95_us": 10.5
   }
 }

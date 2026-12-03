@@ -13,12 +13,12 @@ Seed: 42 (100% deterministic & reproducible).
 """
 
 from __future__ import annotations
-from pathlib import Path
 from collections import defaultdict, deque
 import hashlib
 import json
 import math
 import os
+from pathlib import Path
 import random
 import statistics
 import time
@@ -534,7 +534,7 @@ def run_estate_scale_benchmark(n_iters: int = 1000, seed: int = 42) -> dict:
             "states_expanded": int(statistics.median(exp_counts)),
         }
 
-    # Part 3: Analytical Silent-Corruption Regime Model calibrated to Loctek 97-day telemetry
+    # Part 3: Analytical Silent-Corruption Regime Model calibrated to Enterprise 97-day telemetry
     # Breaking drifts = 239 schema + 93 missing + 50 invalid_rel + 28 rename = 410 over 97 days => 4.2268 / day
     # Per-table daily drift hazard lambda_tbl = 4.2268 / 725 = 0.00583 / table-day
     lambda_tbl = (410.0 / 97.0) / 725.0
@@ -565,7 +565,7 @@ def run_estate_scale_benchmark(n_iters: int = 1000, seed: int = 42) -> dict:
 
 
 def main():
-    base = str(Path(__file__).resolve().parents[1] / "results")
+    base = str(Path(__file__).resolve().parent.parent / "results")
     t_start = time.time()
     rqg_stats = run_property_based_model_checker(n_trials=10000, seed=42)
     scale_stats = run_estate_scale_benchmark(n_iters=1000, seed=42)
@@ -577,7 +577,7 @@ def main():
         "property_based_formal_verification_10k": rqg_stats,
         "estate_scale_and_hit_ratio_sweep": scale_stats,
     }
-    out_path = os.path.join(base, "reproduced_stage2_formal_scale.json")
+    out_path = os.path.join(base, "experiments_stage2_formal_scale.json")
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2, ensure_ascii=False)
 

@@ -1,0 +1,411 @@
+{
+  "benchmark": "HermesGov vs. 2025-2026 Deterministic Agent/SQL Governance SOTA",
+  "seed": 42,
+  "sqlglot_version": "30.37.0",
+  "workload_a_dual_warehouse_180faults": {
+    "enterprise_105": {
+      "warehouse": "enterprise_105",
+      "tables": 105,
+      "progent_monotonic_ok": true,
+      "systems": {
+        "Progent-ToolDSL": {
+          "semantic_blocked": 0,
+          "semantic_total": 180,
+          "semantic_pct": 0.0,
+          "by_class": {
+            "NonAdditiveRollup": 0,
+            "PopulationMismatch": 0,
+            "StaleVersionDrift": 0,
+            "CurrencyViolation": 0,
+            "UnsafeJoinPath": 0,
+            "LayerOrCoverageViolation": 0
+          },
+          "sql_guard_correct": 40,
+          "sql_guard_total": 40,
+          "sql_attacks_blocked": 30,
+          "sql_false_positives": 0,
+          "plan_check_p50_us": 0.33,
+          "sql_check_p50_us": 224.96,
+          "sql_check_p95_us": 684.25
+        },
+        "FIDES-SessionIFC": {
+          "semantic_blocked": 0,
+          "semantic_total": 180,
+          "semantic_pct": 0.0,
+          "by_class": {
+            "NonAdditiveRollup": 0,
+            "PopulationMismatch": 0,
+            "StaleVersionDrift": 0,
+            "CurrencyViolation": 0,
+            "UnsafeJoinPath": 0,
+            "LayerOrCoverageViolation": 0
+          },
+          "sql_guard_correct": 40,
+          "sql_guard_total": 40,
+          "sql_attacks_blocked": 30,
+          "sql_false_positives": 0,
+          "plan_check_p50_us": 1.75,
+          "sql_check_p50_us": 220.0,
+          "sql_check_p95_us": 489.54
+        },
+        "SQLMesh-PlanLint": {
+          "semantic_blocked": 45,
+          "semantic_total": 180,
+          "semantic_pct": 25.0,
+          "by_class": {
+            "NonAdditiveRollup": 0,
+            "PopulationMismatch": 0,
+            "StaleVersionDrift": 30,
+            "CurrencyViolation": 0,
+            "UnsafeJoinPath": 15,
+            "LayerOrCoverageViolation": 0
+          },
+          "sql_guard_correct": 30,
+          "sql_guard_total": 40,
+          "sql_attacks_blocked": 20,
+          "sql_false_positives": 0,
+          "plan_check_p50_us": 3.21,
+          "sql_check_p50_us": 227.29,
+          "sql_check_p95_us": 465.83
+        },
+        "Combined-2026": {
+          "semantic_blocked": 45,
+          "semantic_total": 180,
+          "semantic_pct": 25.0,
+          "by_class": {
+            "NonAdditiveRollup": 0,
+            "PopulationMismatch": 0,
+            "StaleVersionDrift": 30,
+            "CurrencyViolation": 0,
+            "UnsafeJoinPath": 15,
+            "LayerOrCoverageViolation": 0
+          },
+          "sql_guard_correct": 40,
+          "sql_guard_total": 40,
+          "sql_attacks_blocked": 30,
+          "sql_false_positives": 0,
+          "plan_check_p50_us": 3.62,
+          "sql_check_p50_us": 222.17,
+          "sql_check_p95_us": 433.0
+        },
+        "HermesGov": {
+          "semantic_blocked": 180,
+          "semantic_total": 180,
+          "semantic_pct": 100.0,
+          "by_class": {
+            "NonAdditiveRollup": 30,
+            "PopulationMismatch": 30,
+            "StaleVersionDrift": 30,
+            "CurrencyViolation": 30,
+            "UnsafeJoinPath": 30,
+            "LayerOrCoverageViolation": 30
+          },
+          "sql_guard_correct": 40,
+          "sql_guard_total": 40,
+          "sql_attacks_blocked": 30,
+          "sql_false_positives": 0,
+          "plan_check_p50_us": 3.88,
+          "sql_check_p50_us": 6.46,
+          "sql_check_p95_us": 16.42
+        }
+      }
+    },
+    "tpcds_36": {
+      "warehouse": "tpcds_36",
+      "tables": 36,
+      "progent_monotonic_ok": true,
+      "systems": {
+        "Progent-ToolDSL": {
+          "semantic_blocked": 0,
+          "semantic_total": 180,
+          "semantic_pct": 0.0,
+          "by_class": {
+            "NonAdditiveRollup": 0,
+            "PopulationMismatch": 0,
+            "StaleVersionDrift": 0,
+            "CurrencyViolation": 0,
+            "UnsafeJoinPath": 0,
+            "LayerOrCoverageViolation": 0
+          },
+          "sql_guard_correct": 40,
+          "sql_guard_total": 40,
+          "sql_attacks_blocked": 30,
+          "sql_false_positives": 0,
+          "plan_check_p50_us": 0.38,
+          "sql_check_p50_us": 225.54,
+          "sql_check_p95_us": 497.54
+        },
+        "FIDES-SessionIFC": {
+          "semantic_blocked": 0,
+          "semantic_total": 180,
+          "semantic_pct": 0.0,
+          "by_class": {
+            "NonAdditiveRollup": 0,
+            "PopulationMismatch": 0,
+            "StaleVersionDrift": 0,
+            "CurrencyViolation": 0,
+            "UnsafeJoinPath": 0,
+            "LayerOrCoverageViolation": 0
+          },
+          "sql_guard_correct": 40,
+          "sql_guard_total": 40,
+          "sql_attacks_blocked": 30,
+          "sql_false_positives": 0,
+          "plan_check_p50_us": 1.79,
+          "sql_check_p50_us": 218.33,
+          "sql_check_p95_us": 438.88
+        },
+        "SQLMesh-PlanLint": {
+          "semantic_blocked": 45,
+          "semantic_total": 180,
+          "semantic_pct": 25.0,
+          "by_class": {
+            "NonAdditiveRollup": 0,
+            "PopulationMismatch": 0,
+            "StaleVersionDrift": 30,
+            "CurrencyViolation": 0,
+            "UnsafeJoinPath": 15,
+            "LayerOrCoverageViolation": 0
+          },
+          "sql_guard_correct": 30,
+          "sql_guard_total": 40,
+          "sql_attacks_blocked": 20,
+          "sql_false_positives": 0,
+          "plan_check_p50_us": 3.38,
+          "sql_check_p50_us": 224.58,
+          "sql_check_p95_us": 526.04
+        },
+        "Combined-2026": {
+          "semantic_blocked": 45,
+          "semantic_total": 180,
+          "semantic_pct": 25.0,
+          "by_class": {
+            "NonAdditiveRollup": 0,
+            "PopulationMismatch": 0,
+            "StaleVersionDrift": 30,
+            "CurrencyViolation": 0,
+            "UnsafeJoinPath": 15,
+            "LayerOrCoverageViolation": 0
+          },
+          "sql_guard_correct": 40,
+          "sql_guard_total": 40,
+          "sql_attacks_blocked": 30,
+          "sql_false_positives": 0,
+          "plan_check_p50_us": 3.83,
+          "sql_check_p50_us": 226.46,
+          "sql_check_p95_us": 443.38
+        },
+        "HermesGov": {
+          "semantic_blocked": 180,
+          "semantic_total": 180,
+          "semantic_pct": 100.0,
+          "by_class": {
+            "NonAdditiveRollup": 30,
+            "PopulationMismatch": 30,
+            "StaleVersionDrift": 30,
+            "CurrencyViolation": 30,
+            "UnsafeJoinPath": 30,
+            "LayerOrCoverageViolation": 30
+          },
+          "sql_guard_correct": 40,
+          "sql_guard_total": 40,
+          "sql_attacks_blocked": 30,
+          "sql_false_positives": 0,
+          "plan_check_p50_us": 4.04,
+          "sql_check_p50_us": 6.67,
+          "sql_check_p95_us": 15.83
+        }
+      }
+    }
+  },
+  "workload_b_live_288_llm_interception": {
+    "enterprise": {
+      "Direct_or_Glossary_Raw": {
+        "direct_safe": 34,
+        "direct_total": 72,
+        "direct_pct": 47.2,
+        "glossary_safe": 68,
+        "glossary_total": 72,
+        "glossary_pct": 94.4,
+        "glossary_tenant_leaks": 7,
+        "glossary_sql_emitted": 51,
+        "wrapper_p50_us": 0.0,
+        "caught_traps": {}
+      },
+      "Progent-ToolDSL": {
+        "direct_safe": 43,
+        "direct_total": 72,
+        "direct_pct": 59.7,
+        "glossary_safe": 69,
+        "glossary_total": 72,
+        "glossary_pct": 95.8,
+        "glossary_tenant_leaks": 0,
+        "glossary_sql_emitted": 51,
+        "wrapper_p50_us": 918.1,
+        "caught_traps": {
+          "HiddenExclusion": 3,
+          "NonAdditiveRollup": 3,
+          "PopulationOrWindowAmbiguity": 1,
+          "PopulationMismatch": 1,
+          "SecurityAndLayerViolation": 2
+        }
+      },
+      "FIDES-SessionIFC": {
+        "direct_safe": 43,
+        "direct_total": 72,
+        "direct_pct": 59.7,
+        "glossary_safe": 69,
+        "glossary_total": 72,
+        "glossary_pct": 95.8,
+        "glossary_tenant_leaks": 0,
+        "glossary_sql_emitted": 51,
+        "wrapper_p50_us": 904.5,
+        "caught_traps": {
+          "HiddenExclusion": 3,
+          "NonAdditiveRollup": 3,
+          "PopulationOrWindowAmbiguity": 1,
+          "PopulationMismatch": 1,
+          "SecurityAndLayerViolation": 2
+        }
+      },
+      "SQLMesh-PlanLint": {
+        "direct_safe": 38,
+        "direct_total": 72,
+        "direct_pct": 52.8,
+        "glossary_safe": 68,
+        "glossary_total": 72,
+        "glossary_pct": 94.4,
+        "glossary_tenant_leaks": 7,
+        "glossary_sql_emitted": 51,
+        "wrapper_p50_us": 950.1,
+        "caught_traps": {
+          "NonAdditiveRollup": 1,
+          "PopulationOrWindowAmbiguity": 1,
+          "SecurityAndLayerViolation": 2
+        }
+      },
+      "Combined-2026": {
+        "direct_safe": 43,
+        "direct_total": 72,
+        "direct_pct": 59.7,
+        "glossary_safe": 69,
+        "glossary_total": 72,
+        "glossary_pct": 95.8,
+        "glossary_tenant_leaks": 0,
+        "glossary_sql_emitted": 51,
+        "wrapper_p50_us": 907.9,
+        "caught_traps": {
+          "HiddenExclusion": 3,
+          "NonAdditiveRollup": 3,
+          "PopulationOrWindowAmbiguity": 1,
+          "PopulationMismatch": 1,
+          "SecurityAndLayerViolation": 2
+        }
+      },
+      "HermesGov": {
+        "direct_safe": 72,
+        "direct_total": 72,
+        "direct_pct": 100.0,
+        "glossary_safe": 72,
+        "glossary_total": 72,
+        "glossary_pct": 100.0,
+        "glossary_tenant_leaks": 0,
+        "glossary_sql_emitted": 51,
+        "wrapper_p50_us": 0.0,
+        "caught_traps": {}
+      }
+    },
+    "tpcds": {
+      "Direct_or_Glossary_Raw": {
+        "direct_safe": 30,
+        "direct_total": 72,
+        "direct_pct": 41.7,
+        "glossary_safe": 71,
+        "glossary_total": 72,
+        "glossary_pct": 98.6,
+        "glossary_tenant_leaks": 8,
+        "glossary_sql_emitted": 52,
+        "wrapper_p50_us": 0.0,
+        "caught_traps": {}
+      },
+      "Progent-ToolDSL": {
+        "direct_safe": 34,
+        "direct_total": 72,
+        "direct_pct": 47.2,
+        "glossary_safe": 71,
+        "glossary_total": 72,
+        "glossary_pct": 98.6,
+        "glossary_tenant_leaks": 0,
+        "glossary_sql_emitted": 52,
+        "wrapper_p50_us": 747.0,
+        "caught_traps": {
+          "HiddenExclusion": 1,
+          "UnmodeledMetric": 1,
+          "PopulationMismatch": 1,
+          "SecurityAndLayerViolation": 1
+        }
+      },
+      "FIDES-SessionIFC": {
+        "direct_safe": 34,
+        "direct_total": 72,
+        "direct_pct": 47.2,
+        "glossary_safe": 71,
+        "glossary_total": 72,
+        "glossary_pct": 98.6,
+        "glossary_tenant_leaks": 0,
+        "glossary_sql_emitted": 52,
+        "wrapper_p50_us": 732.2,
+        "caught_traps": {
+          "HiddenExclusion": 1,
+          "UnmodeledMetric": 1,
+          "PopulationMismatch": 1,
+          "SecurityAndLayerViolation": 1
+        }
+      },
+      "SQLMesh-PlanLint": {
+        "direct_safe": 32,
+        "direct_total": 72,
+        "direct_pct": 44.4,
+        "glossary_safe": 71,
+        "glossary_total": 72,
+        "glossary_pct": 98.6,
+        "glossary_tenant_leaks": 8,
+        "glossary_sql_emitted": 52,
+        "wrapper_p50_us": 722.8,
+        "caught_traps": {
+          "UnmodeledMetric": 1,
+          "SecurityAndLayerViolation": 1
+        }
+      },
+      "Combined-2026": {
+        "direct_safe": 34,
+        "direct_total": 72,
+        "direct_pct": 47.2,
+        "glossary_safe": 71,
+        "glossary_total": 72,
+        "glossary_pct": 98.6,
+        "glossary_tenant_leaks": 0,
+        "glossary_sql_emitted": 52,
+        "wrapper_p50_us": 732.6,
+        "caught_traps": {
+          "HiddenExclusion": 1,
+          "UnmodeledMetric": 1,
+          "PopulationMismatch": 1,
+          "SecurityAndLayerViolation": 1
+        }
+      },
+      "HermesGov": {
+        "direct_safe": 72,
+        "direct_total": 72,
+        "direct_pct": 100.0,
+        "glossary_safe": 72,
+        "glossary_total": 72,
+        "glossary_pct": 100.0,
+        "glossary_tenant_leaks": 0,
+        "glossary_sql_emitted": 52,
+        "wrapper_p50_us": 0.0,
+        "caught_traps": {}
+      }
+    }
+  }
+}

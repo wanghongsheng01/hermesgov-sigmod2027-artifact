@@ -15,6 +15,7 @@ Seed: 42 (fully deterministic & reproducible).
 """
 
 from __future__ import annotations
+import os
 from pathlib import Path
 from collections import deque
 import hashlib
@@ -89,7 +90,7 @@ def validate_relation(edge: dict, profiles: dict) -> str | None:
     left, right = edge["left_table"], edge["right_table"]
     if left not in profiles or right not in profiles:
         return "MISSING_ENDPOINT_PROFILE"
-    # Ban DWS-to-DWS direct joins per Loctek OneData governance rule
+    # Ban DWS-to-DWS direct joins per Enterprise OneData governance rule
     if left.startswith("dws_") and right.startswith("dws_"):
         return "DWS_TO_DWS_JOIN_FORBIDDEN"
     lfields = profiles[left]["fields"]
@@ -199,10 +200,10 @@ def guard_raw_sql(sql: str, allowed_tables: set[str], tenant_col: str | None = "
 
 
 # ---------------------------------------------------------------------------
-# 2. Construct Realistic Loctek 4-Domain Warehouse Graph (105-Table Scale)
+# 2. Construct Realistic Enterprise 4-Domain Warehouse Graph (105-Table Scale)
 # ---------------------------------------------------------------------------
 
-def build_loctek_graph(seed: int = 42):
+def build_enterprise_graph(seed: int = 42):
     rng = random.Random(seed)
     profiles = {
         "ads_afs_rma_event_rate_metric_1d": {"fields": {"shop_id": "bigint", "sku_id": "bigint", "dt": "date", "rma_cnt": "bigint", "sale_cnt": "bigint", "rma_rate": "decimal", "currency": "varchar"}},
@@ -251,7 +252,7 @@ def build_loctek_graph(seed: int = 42):
 # ---------------------------------------------------------------------------
 
 def run_benchmark():
-    profiles, relations = build_loctek_graph(seed=42)
+    profiles, relations = build_enterprise_graph(seed=42)
     allowed_tables = set(profiles.keys())
     all_gates = {"onedata_anchor", "non_additive_guard", "population_gate",
                  "currency_guard", "version_fence", "coverage_gate", "join_guard"}
@@ -444,7 +445,7 @@ def run_benchmark():
         },
     }
     print(json.dumps(out, indent=2, ensure_ascii=False))
-    with open(str(Path(__file__).resolve().parents[1] / "results" / "reproduced_microbench_results.json"), "w") as f:
+    with open(str(Path(__file__).resolve().parent.parent / "results" / "experiments_microbench_results.json"), "w") as f:
         json.dump(out, f, indent=2, ensure_ascii=False)
 
 
