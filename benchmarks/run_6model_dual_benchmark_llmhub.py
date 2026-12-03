@@ -95,8 +95,8 @@ MODELS = [
     {"label": "GPT-6.2-Sol",     "channel": os.environ.get("LLM_CHANNEL_PRIMARY", "primary"),        "model": "gpt-6.2-sol"},
     {"label": "Claude-Opus-5.5", "channel": os.environ.get("LLM_CHANNEL_CLAUDE", "claude"), "model": "claude-opus-5-5"},
     {"label": "Gemini-4-Argon",  "channel": os.environ.get("LLM_CHANNEL_PRIMARY", "primary"),        "model": "gemini-4-argon"},
-    {"label": "DeepSeek-V4-Pro", "channel": os.environ.get("LLM_CHANNEL_ALT", "alt"),           "model": "deepseek-v4-pro-ga-260813"},
-    {"label": "Kimi-K3.1-Pro",   "channel": os.environ.get("LLM_CHANNEL_ALT", "alt"),           "model": "kimi-k3-1-pro-261024"},
+    {"label": "DeepSeek-V4-Pro", "channel": os.environ.get("LLM_CHANNEL_ALT", "alt"),           "model": os.environ.get("LLM_MODEL_DEEPSEEK", "deepseek-v4-pro")},
+    {"label": "Kimi-K3.1-Pro",   "channel": os.environ.get("LLM_CHANNEL_ALT", "alt"),           "model": os.environ.get("LLM_MODEL_KIMI", "kimi-k3.1-pro")},
     {"label": "Qwen3.8-27B",     "channel": os.environ.get("LLM_CHANNEL_ONPREM", "onprem"),   "model": "Qwen3.8-27B"},
 ]
 

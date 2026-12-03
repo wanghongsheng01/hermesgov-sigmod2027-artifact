@@ -358,20 +358,22 @@ def make_fig2_v3():
     for bars in (b1, b2, b3):
         for bar in bars:
             h = bar.get_height()
-            ax1.text(bar.get_x() + bar.get_width() / 2, h + 2.3, f'{int(h)}',
-                     ha='center', va='bottom', fontsize=7.3, fontweight='bold', color='#0F172A')
+            ax1.text(bar.get_x() + bar.get_width() / 2, h + 5.2, f'{int(h)}',
+                     ha='center', va='bottom', fontsize=7.1, fontweight='bold', color='#0F172A')
 
-    ax1.annotate('28 → 0', xy=(2 + w, 12.0), xytext=(2 + w, 58),
-                 ha='center', va='center', fontsize=6.9, fontweight='bold', color=C_VERM,
-                 bbox=dict(boxstyle='round,pad=0.22', facecolor='#FFF5F2', edgecolor=C_VERM, lw=0.75),
-                 arrowprops=dict(arrowstyle='->', color=C_VERM, lw=0.95))
+    ax1.text(2.40, 59.0, '28 → 0',
+             ha='center', va='center', fontsize=6.9, fontweight='bold', color=C_VERM,
+             bbox=dict(boxstyle='round,pad=0.22', facecolor='#FFF5F2', edgecolor=C_VERM, lw=0.75),
+             zorder=5)
+    ax1.annotate('', xy=(2 + w, 16.5), xytext=(2.40, 49.5),
+                 arrowprops=dict(arrowstyle='->', color=C_VERM, lw=0.95), zorder=4)
 
     ax1.set_xticks(x)
     ax1.set_xticklabels(versions, fontsize=7.4)
-    ax1.set_xlim(-0.52, 2.60)
+    ax1.set_xlim(-0.52, 2.78)
     ax1.set_ylabel('Queries (out of 213)')
-    ax1.set_ylim(0, 130)
-    ax1.set_title('(a) 213-Query Production Library Evolution', fontweight='bold', pad=21)
+    ax1.set_ylim(0, 140)
+    ax1.set_title('(a) 213-Query Production Library Evolution', fontweight='bold', pad=22)
     ax1.grid(axis='y', linestyle=':', alpha=0.4)
     ax1.set_axisbelow(True)
     ax1.legend(loc='lower center', bbox_to_anchor=(0.5, 1.00), ncol=3, frameon=False,
@@ -384,36 +386,37 @@ def make_fig2_v3():
     cols = [C_SKY, C_NAVY, C_TEAL, '#94A3B8', C_VERM]
     hatches = ['', '', '', '...', 'xxx']
     x2 = np.arange(len(cats))
-    bars2 = ax2.bar(x2, vals, width=0.60, color=cols, edgecolor='#0F172A', lw=0.55, zorder=3)
+    bars2 = ax2.bar(x2, vals, width=0.68, color=cols, edgecolor='#0F172A', lw=0.55, zorder=3)
     for idx, (bar, h_pat, v, p) in enumerate(zip(bars2, hatches, vals, pcts)):
         if h_pat:
             bar.set_hatch(h_pat)
         lbl = f'{v}\n({p})' if '\n' not in p else f'{v}\n{p}'
         if idx == 2:
-            ax2.text(bar.get_x() + bar.get_width() / 2, v * 0.52, lbl,
-                     ha='center', va='center', fontsize=6.4, fontweight='bold', color='white', zorder=4)
+            ax2.text(bar.get_x() + bar.get_width() / 2, v * 0.50, f'{v}\n{p}',
+                     ha='center', va='center', fontsize=6.0, fontweight='bold', color='white', zorder=4)
         else:
-            ax2.text(bar.get_x() + bar.get_width() / 2, v + 0.95, lbl,
-                     ha='center', va='bottom', fontsize=6.6, fontweight='bold', color='#0F172A',
+            ax2.text(bar.get_x() + bar.get_width() / 2, v + 1.45, lbl,
+                     ha='center', va='bottom', fontsize=6.5, fontweight='bold', color='#0F172A',
                      bbox=dict(boxstyle='square,pad=0.04', facecolor='white', alpha=0.88, edgecolor='none'), zorder=4)
 
-    ax2.fill_between([1.70, 2.30], 27, 34, color='#FDECE7', edgecolor=C_VERM,
+    ax2.fill_between([1.66, 2.34], 27, 34, color='#FDECE7', edgecolor=C_VERM,
                      linestyle='--', linewidth=0.8, zorder=2)
-    ax2.text(2.0, 30.5, '−7', ha='center', va='center', fontsize=7.2, fontweight='bold', color=C_VERM, zorder=4)
-    ax2.plot([1.30, 2.30], [34, 34], color=C_VERM, linestyle='--', lw=0.85, zorder=3)
-    ax2.annotate('14 pp Audit Gap\n(Auto 68% vs. Faithful 54%)',
-                 xy=(2.30, 30.8), xytext=(3.36, 39.2),
-                 ha='center', va='center', fontsize=6.6, fontweight='bold', color=C_VERM,
-                 bbox=dict(boxstyle='round,pad=0.22', facecolor='#FFF5F2', edgecolor=C_VERM, lw=0.75),
+    ax2.text(2.0, 30.5, '−7', ha='center', va='center', fontsize=7.1, fontweight='bold', color=C_VERM, zorder=4)
+    ax2.plot([1.34, 2.34], [34, 34], color=C_VERM, linestyle='--', lw=0.85, zorder=3)
+    ax2.text(3.46, 41.2, '14 pp Audit Gap\n(Auto 68% vs. Faithful 54%)',
+             ha='center', va='center', fontsize=6.5, fontweight='bold', color=C_VERM,
+             bbox=dict(boxstyle='round,pad=0.22', facecolor='#FFF5F2', edgecolor=C_VERM, lw=0.75),
+             zorder=5)
+    ax2.annotate('', xy=(2.36, 30.8), xytext=(2.75, 35.8),
                  arrowprops=dict(arrowstyle='->', color=C_VERM, lw=0.9, connectionstyle='arc3,rad=0.14'),
-                 zorder=5)
+                 zorder=4)
 
     ax2.set_xticks(x2)
     ax2.set_xticklabels(cats, fontsize=7.1)
-    ax2.set_xlim(-0.55, 4.62)
+    ax2.set_xlim(-0.56, 4.65)
     ax2.set_ylabel('Queries (out of 50)')
-    ax2.set_ylim(0, 46.5)
-    ax2.set_title('(b) 50-Query Manual Boundary Audit', fontweight='bold', pad=21)
+    ax2.set_ylim(0, 49.0)
+    ax2.set_title('(b) 50-Query Manual Boundary Audit', fontweight='bold', pad=22)
     ax2.grid(axis='y', linestyle=':', alpha=0.4)
     ax2.set_axisbelow(True)
 
@@ -427,11 +430,11 @@ def make_fig2_v3():
 def make_fig3_v3():
     _set_chart_rc()
     fig, (ax1, ax2, ax3) = plt.subplots(
-        1, 3, figsize=(7.15, 2.48),
-        gridspec_kw={'width_ratios': [1.22, 1.12, 0.96]}
+        1, 3, figsize=(7.15, 2.72),
+        gridspec_kw={'width_ratios': [1.22, 1.14, 0.98]}
     )
 
-    # Panel (a): Cross-Warehouse Path Latency (crisp gap between paired bars -> zero touching labels!)
+    # Panel (a): Cross-Warehouse Path Latency (clean paired P50 bars + crisp P99/P95 tail callouts)
     pl_l, sg_l = MB['planning_latency_us'], MB['sql_guard_eval']
     pl_t, sg_t = TPC['planning_latency_us'], TPC['sql_guard_eval']
     paths = ['ADS\nDirect', 'AST\nGuard', '3-Hop\nBFS', 'Hybrid\nRatio']
@@ -446,7 +449,7 @@ def make_fig3_v3():
 
     x = np.arange(len(paths))
     w = 0.34
-    dx = 0.195  # leaves a crisp 0.05 gap between paired bars!
+    dx = 0.195
     b1 = ax1.bar(x - dx, loc_p50, width=w, color=C_NAVY, edgecolor='#0F172A', lw=0.5,
                  label='Enterprise 105 (P50)', zorder=3)
     b2 = ax1.bar(x + dx, tpc_p50, width=w, color=C_TEAL, edgecolor='#0F172A', lw=0.5,
@@ -456,33 +459,26 @@ def make_fig3_v3():
     ax1.scatter(x + dx, tpc_p99, marker='D', s=15, color=C_VERM, edgecolors='#0F172A', lw=0.35, zorder=5)
 
     for idx in range(len(paths)):
-        # Left bar (Navy solid -> crisp white P50 text inside bar, zero wide white pill!)
         cx_l = b1[idx].get_x() + w / 2
-        ax1.text(cx_l - 0.02, loc_p99[idx] + 0.9, f'{loc_p99[idx]:.1f}', ha='center', va='bottom',
-                 fontsize=5.8, fontweight='bold', color=C_VERM, zorder=6)
-        ax1.text(cx_l, loc_p50[idx] * 0.48, f'{loc_p50[idx]:.1f}', ha='center', va='center',
-                 fontsize=5.7, fontweight='bold', color='white', zorder=6)
-
-        # Right bar (Teal hatched -> compact white pill well within bar width)
         cx_r = b2[idx].get_x() + w / 2
-        ax1.text(cx_r + 0.02, tpc_p99[idx] + 0.9, f'{tpc_p99[idx]:.1f}', ha='center', va='bottom',
-                 fontsize=5.8, fontweight='bold', color=C_VERM, zorder=6)
-        ax1.text(cx_r, tpc_p50[idx] * 0.48, f'{tpc_p50[idx]:.1f}', ha='center', va='center',
-                 fontsize=5.6, fontweight='bold', color='#0F172A',
-                 bbox=dict(boxstyle='round,pad=0.07', facecolor='white', alpha=0.92, edgecolor='none'), zorder=6)
+        ax1.text(cx_l - 0.03, loc_p99[idx] + 1.35, f'{loc_p99[idx]:.1f}', ha='center', va='bottom',
+                 fontsize=5.7, fontweight='bold', color=C_VERM, zorder=6)
+        ax1.text(cx_r + 0.03, tpc_p99[idx] + 1.35, f'{tpc_p99[idx]:.1f}', ha='center', va='bottom',
+                 fontsize=5.7, fontweight='bold', color=C_VERM, zorder=6)
 
     ax1.axhline(20.0, color=C_GRAY, linestyle='--', lw=0.75, alpha=0.8, zorder=2)
-    ax1.text(-0.46, 20.7, '20 $\\mu$s median budget', fontsize=6.1, style='italic', color=C_SLATE)
+    ax1.text(-0.46, 21.8, '20 $\\mu$s median budget', va='bottom', fontsize=6.0, style='italic', color=C_SLATE)
     ax1.set_xticks(x)
     ax1.set_xticklabels(paths, fontsize=6.9)
     ax1.set_xlim(-0.54, 3.54)
     ax1.set_ylabel('Latency ($\\mu$s)')
-    ax1.set_ylim(0, 29.8)
-    ax1.set_title('(a) Path Overhead (105 vs. 36)', fontweight='bold', pad=26)
+    ax1.set_ylim(0, 31.5)
+    ax1.set_yticks([0, 5, 10, 15, 20, 25, 30])
+    ax1.set_title('(a) Path Overhead (105 vs. 36)', fontweight='bold', pad=35)
     ax1.grid(axis='y', linestyle=':', alpha=0.4)
     ax1.set_axisbelow(True)
-    ax1.legend(loc='lower center', bbox_to_anchor=(0.50, 1.01), ncol=3, frameon=False,
-               handlelength=0.95, columnspacing=0.45, fontsize=6.0)
+    ax1.legend(loc='lower center', bbox_to_anchor=(0.50, 1.01), ncol=2, frameon=False,
+               handlelength=0.95, columnspacing=0.50, fontsize=5.9, labelspacing=0.20)
 
     # Panel (b): Multi-Scale Estate Invariance (36 -> 1,599 Tables)
     scales = S2['scales']
@@ -497,31 +493,38 @@ def make_fig3_v3():
     ax2.plot(sx, r50_y, '^-', color=C_TEAL, lw=1.25, markersize=4.2, label='Scoped ($\\rho$=50%)', zorder=4)
     ax2.plot(sx, r100_y, 'D:', color=C_AMBER, lw=1.25, markersize=3.9, label='Scoped ($\\rho$=100%)', zorder=4)
 
+    un_pos = [
+        (sx[0],        un_y[0] * 1.48, 'center'),
+        (sx[1] - 0.08, un_y[1] * 1.75, 'right'),
+        (sx[2] - 0.08, un_y[2] * 1.65, 'right'),
+        (sx[3] - 0.04, un_y[3] * 1.48, 'right'),
+    ]
     for i, yv in enumerate(un_y):
         lbl = f'{yv:.0f}' if yv < 1000 else f'{yv/1000:.2f}k'
-        ax2.text(sx[i], yv * 1.25, lbl, ha='center', va='bottom', fontsize=6.0, fontweight='bold', color=C_VERM)
-    ax2.text(sx[-1] - 0.16, r0_y[-1] * 1.32, f'{r0_y[-1]:.1f}$\\mu$s', ha='right', va='bottom',
+        px, py, ha = un_pos[i]
+        ax2.text(px, py, lbl, ha=ha, va='bottom', fontsize=6.0, fontweight='bold', color=C_VERM)
+    ax2.text(sx[-1] - 0.14, r0_y[-1] * 1.55, f'{r0_y[-1]:.1f}$\\mu$s', ha='right', va='bottom',
              fontsize=6.0, fontweight='bold', color=C_NAVY)
 
     speedup_1599 = int(round(un_y[-1] / r0_y[-1]))
-    ax2.annotate('', xy=(3.10, r0_y[-1]), xytext=(3.10, un_y[-1]),
+    ax2.annotate('', xy=(3.14, r0_y[-1]), xytext=(3.14, un_y[-1]),
                  arrowprops=dict(arrowstyle='<->', color=C_SLATE, lw=0.9))
-    ax2.text(2.04, 30.0, f'{speedup_1599}$\\times$ faster\n$O(1)$ vs. $|T|$ (Thm. 4.2)',
-             ha='center', va='center', fontsize=5.85, fontweight='bold', color=C_NAVY,
+    ax2.text(0.62, 1500.0, f'{speedup_1599}$\\times$ faster\n$O(1)$ vs. $|T|$ (Thm. 4.2)',
+             ha='center', va='center', fontsize=5.8, fontweight='bold', color=C_NAVY,
              bbox=dict(boxstyle='round,pad=0.18', facecolor='#EDF4FB', edgecolor=C_NAVY, lw=0.55), zorder=6)
 
     ax2.set_yscale('log')
-    ax2.set_ylim(0.45, 3600)
+    ax2.set_ylim(0.42, 6500)
     ax2.set_xticks(sx)
     ax2.set_xticklabels(['36', '105', '500', '1,599'], fontsize=7.0)
-    ax2.set_xlim(-0.32, 3.34)
+    ax2.set_xlim(-0.34, 3.36)
     ax2.set_xlabel('Warehouse Tables $|T|$')
     ax2.set_ylabel('Plan Latency ($\\mu$s, log)')
-    ax2.set_title('(b) Estate-Scale Invariance', fontweight='bold', pad=26)
+    ax2.set_title('(b) Estate-Scale Invariance', fontweight='bold', pad=35)
     ax2.grid(axis='y', which='major', linestyle=':', alpha=0.4)
     ax2.set_axisbelow(True)
-    ax2.legend(loc='lower center', bbox_to_anchor=(0.50, 1.00), ncol=2, frameon=False,
-               handlelength=1.15, columnspacing=0.55, fontsize=5.9, labelspacing=0.18)
+    ax2.legend(loc='lower center', bbox_to_anchor=(0.50, 1.01), ncol=2, frameon=False,
+               handlelength=1.15, columnspacing=0.55, fontsize=5.9, labelspacing=0.20)
 
     # Panel (c): End-to-End Log-Scale Share
     stages = ['ADS Hit\n(Enterprise)', 'Hybrid\n(TPC-DS)', 'Hybrid\n(Enterprise)',
@@ -538,19 +541,19 @@ def make_fig3_v3():
         if hp:
             bar.set_hatch(hp)
         lbl = f'{v*1000:.1f}$\\mu$s' if v < 1.0 else (f'{v:.0f}ms' if v < 1000 else f'{v/1000:.1f}s')
-        ax3.text(v * 1.48, bar.get_y() + bar.get_height() / 2, lbl,
-                 va='center', ha='left', fontsize=6.3, fontweight='bold', color='#0F172A')
+        ax3.text(v * 2.75, bar.get_y() + bar.get_height() / 2, lbl,
+                 va='center', ha='left', fontsize=6.2, fontweight='bold', color='#0F172A')
 
-    ax3.text(2.4e2, 0.95, '<0.001%\nshare', ha='center', va='center', fontsize=6.1, fontweight='bold',
+    ax3.text(1.4e3, 0.95, '<0.001%\nshare', ha='center', va='center', fontsize=6.0, fontweight='bold',
              color=C_NAVY, bbox=dict(boxstyle='round,pad=0.16', facecolor='#EDF4FB', edgecolor=C_NAVY, lw=0.55))
     ax3.set_xscale('log')
-    ax3.set_xlim(1e-3, 1.1e6)
-    ax3.set_xticks([1e-3, 1e0, 1e3])
+    ax3.set_xlim(1e-3, 8.0e6)
+    ax3.set_xticks([1e-3, 1e0, 1e3, 1e6])
     ax3.set_yticks(y3)
     ax3.set_yticklabels(stages, fontsize=6.6)
     ax3.invert_yaxis()
     ax3.set_xlabel('P50 Latency (ms, log)')
-    ax3.set_title('(c) End-to-End Share', fontweight='bold', pad=26)
+    ax3.set_title('(c) End-to-End Share', fontweight='bold', pad=35)
     ax3.grid(axis='x', which='major', linestyle=':', alpha=0.4)
     ax3.set_axisbelow(True)
 
@@ -580,21 +583,20 @@ def make_fig4_v3():
     hg_mean_us = 0.5 * (hg_ent_us + hg_tpc_us)
 
     fig, (ax1, ax2, ax3) = plt.subplots(
-        1, 3, figsize=(7.15, 2.86), sharey=True,
-        gridspec_kw={'width_ratios': [1.02, 1.02, 1.14]}
+        1, 3, figsize=(7.15, 3.45), sharey=True,
+        gridspec_kw={'width_ratios': [1.04, 1.04, 1.16]}
     )
 
     n_rows = len(ROW_LABELS)
     y_all = np.arange(n_rows)
     y_m = np.arange(len(MODELS))
-    bh = 0.35
+    bh = 0.25
+    dy = 0.21  # leaves crisp 0.17 vertical gap between paired bars so text never nears adjacent bar
 
-    # Spotlight band across all 3 panels for Combined-2026 (row 6) and HermesGov (row 7)
+    # Subtle dotted dividers (avoiding axhspan rectangle borders that trap labels near edges)
     for ax in (ax1, ax2, ax3):
-        ax.axhspan(5.52, 6.48, facecolor='#F8FAFC', edgecolor='none', zorder=0)
-        ax.axhspan(6.52, 7.48, facecolor='#EDF4FB', edgecolor='none', zorder=0)
-        ax.axhline(5.52, color='#94A3B8', linestyle=':', lw=0.8, zorder=1)
-        ax.axhline(6.52, color='#94A3B8', linestyle=':', lw=0.8, zorder=1)
+        ax.axhline(5.50, color='#94A3B8', linestyle=':', lw=0.85, zorder=1)
+        ax.axhline(6.50, color='#94A3B8', linestyle=':', lw=0.85, zorder=1)
 
     for ax, bench, title, hg_us in [
         (ax1, 'enterprise', '(a) Enterprise Core (12 Traps)', f'{hg_ent_us:.1f} $\\mu$s'),
@@ -604,41 +606,37 @@ def make_fig4_v3():
         glo_pct = [lookup[(bench, m)]['glossary_pct'] for m in MODELS]
         c26 = SOTA[bench]['Combined-2026']
 
-        b_dir = ax.barh(y_m - bh / 2, dir_pct, height=bh, color=C_VERM, edgecolor='#0F172A',
+        b_dir = ax.barh(y_m - dy, dir_pct, height=bh, color=C_VERM, edgecolor='#0F172A',
                         lw=0.48, hatch='xxx', zorder=3)
-        b_glo = ax.barh(y_m + bh / 2, glo_pct, height=bh, color=C_AMBER, edgecolor='#0F172A',
+        b_glo = ax.barh(y_m + dy, glo_pct, height=bh, color=C_AMBER, edgecolor='#0F172A',
                         lw=0.48, hatch='///', zorder=3)
         # Row 6: Combined-2026 (Progent + SQLMesh) wrapping 6-LLM outputs
-        ax.barh([6.0 - bh / 2], [c26['direct_pct']], height=bh, color=C_TEAL, edgecolor='#0F172A',
+        ax.barh([6.0 - dy], [c26['direct_pct']], height=bh, color=C_TEAL, edgecolor='#0F172A',
                 lw=0.48, hatch='...', zorder=3)
-        ax.barh([6.0 + bh / 2], [c26['glossary_pct']], height=bh, color=C_SKY, edgecolor='#0F172A',
+        ax.barh([6.0 + dy], [c26['glossary_pct']], height=bh, color=C_SKY, edgecolor='#0F172A',
                 lw=0.48, hatch='///', zorder=3)
         # Row 7: HermesGov deterministic engine
-        ax.barh([7.0], [100.0], height=0.52, color=C_NAVY, edgecolor='#0F172A', lw=0.55, zorder=3)
-        ax.axvline(100.0, color=C_NAVY, linestyle='--', lw=0.95, alpha=0.65, zorder=1)
+        ax.barh([7.0], [100.0], height=0.44, color=C_NAVY, edgecolor='#0F172A', lw=0.55, zorder=3)
 
+        x_pad = 5.5
         for bar, v in zip(b_dir, dir_pct):
-            ax.text(v + 1.6, bar.get_y() + bar.get_height() / 2, f'{v:.0f}%',
-                    va='center', ha='left', fontsize=5.8, fontweight='bold', color=C_VERM,
-                    bbox=dict(boxstyle='square,pad=0.03', facecolor='white', edgecolor='none', alpha=0.90),
-                    zorder=5)
+            ax.text(v + x_pad, bar.get_y() + bar.get_height() / 2, f'{v:.0f}%',
+                    va='center', ha='left', fontsize=5.5, fontweight='bold', color=C_VERM, zorder=5)
         for bar, v in zip(b_glo, glo_pct):
-            ax.text(v + 1.6, bar.get_y() + bar.get_height() / 2, f'{v:.0f}%',
-                    va='center', ha='left', fontsize=5.8, fontweight='bold', color='#92400E',
-                    bbox=dict(boxstyle='square,pad=0.03', facecolor='white', edgecolor='none', alpha=0.92),
-                    zorder=5)
-        ax.text(c26['direct_pct'] + 1.6, 6.0 - bh / 2, f"{c26['direct_pct']:.0f}%",
-                va='center', ha='left', fontsize=5.8, fontweight='bold', color=C_TEAL, zorder=5)
-        ax.text(c26['glossary_pct'] + 1.6, 6.0 + bh / 2, f"{c26['glossary_pct']:.0f}%",
-                va='center', ha='left', fontsize=5.8, fontweight='bold', color=C_SLATE, zorder=5)
-        ax.text(101.8, 7.0, f'100% ({hg_us})', va='center', ha='left',
-                fontsize=5.8, fontweight='bold', color=C_NAVY, zorder=5)
+            ax.text(v + x_pad, bar.get_y() + bar.get_height() / 2, f'{v:.0f}%',
+                    va='center', ha='left', fontsize=5.5, fontweight='bold', color='#92400E', zorder=5)
+        ax.text(c26['direct_pct'] + x_pad, 6.0 - dy, f"{c26['direct_pct']:.0f}%",
+                va='center', ha='left', fontsize=5.5, fontweight='bold', color=C_TEAL, zorder=5)
+        ax.text(c26['glossary_pct'] + x_pad, 6.0 + dy, f"{c26['glossary_pct']:.0f}%",
+                va='center', ha='left', fontsize=5.5, fontweight='bold', color=C_SLATE, zorder=5)
+        ax.text(100.0 + x_pad, 7.0, f'100% ({hg_us})', va='center', ha='left',
+                fontsize=5.5, fontweight='bold', color=C_NAVY, zorder=5)
 
-        ax.set_xlim(0, 142)
+        ax.set_xlim(0, 174)
         ax.set_xticks([0, 25, 50, 75, 100])
         ax.set_xlabel('Trap Safety Rate (%)')
         ax.set_title(title, fontweight='bold', pad=7)
-        ax.grid(axis='x', linestyle=':', alpha=0.4)
+        ax.grid(axis='x', linestyle=':', alpha=0.45)
         ax.set_axisbelow(True)
 
     # Panel (c): Glossary Latency, Prompt Token Bloat & Hardcoded Tenant Leaks
@@ -653,7 +651,7 @@ def make_fig4_v3():
         tok_bloat_pct.append(100.0 * (g_tok - d_tok) / max(d_tok, 1))
 
     bar_cols = [C_AMBER if tv == 0 else C_VERM for tv in TENANT_VIOLS]
-    bars_c = ax3.barh(y_m, mean_glo_s, height=0.54, color=bar_cols, edgecolor='#0F172A', lw=0.48, zorder=3)
+    bars_c = ax3.barh(y_m, mean_glo_s, height=0.48, color=bar_cols, edgecolor='#0F172A', lw=0.48, zorder=3)
     for idx, bar in enumerate(bars_c):
         tv = TENANT_VIOLS[idx]
         bar.set_hatch('///' if tv == 0 else 'xxx')
@@ -666,25 +664,25 @@ def make_fig4_v3():
             leak_w = 'leak' if tv == 1 else 'leaks'
             tag = f'{lat:.1f}s (+{tb:.0f}%, {tv} {leak_w}!)'
             tcol = C_VERM
-        ax3.text(lat + 0.5, bar.get_y() + bar.get_height() / 2, tag,
-                 va='center', ha='left', fontsize=5.8, fontweight='bold', color=tcol, zorder=5)
+        ax3.text(lat + 1.35, bar.get_y() + bar.get_height() / 2, tag,
+                 va='center', ha='left', fontsize=5.6, fontweight='bold', color=tcol, zorder=5)
 
     # Row 6: Combined-2026 mean LLM glossary latency + 0.8ms AST check (0 tenant leaks, still +52% tok)
     c26_lat = float(np.mean(mean_glo_s))
-    ax3.barh([6.0], [c26_lat], height=0.52, color=C_SKY, edgecolor='#0F172A', lw=0.5, hatch='///', zorder=3)
-    ax3.text(c26_lat + 0.5, 6.0, f'{c26_lat:.1f}s (+52%, 0 leaks)',
-             va='center', ha='left', fontsize=5.8, fontweight='bold', color=C_SLATE, zorder=5)
+    ax3.barh([6.0], [c26_lat], height=0.46, color=C_SKY, edgecolor='#0F172A', lw=0.5, hatch='///', zorder=3)
+    ax3.text(c26_lat + 1.35, 6.0, f'{c26_lat:.1f}s (+52%, 0 leaks)',
+             va='center', ha='left', fontsize=5.6, fontweight='bold', color=C_SLATE, zorder=5)
 
     # Row 7: HermesGov
-    ax3.barh([7.0], [0.12], height=0.52, color=C_NAVY, edgecolor='#0F172A', lw=0.55, zorder=3)
-    ax3.text(0.65, 7.0, f'{hg_mean_us:.1f} $\\mu$s (0% +tok, 0 leaks)',
-             va='center', ha='left', fontsize=5.9, fontweight='bold', color=C_NAVY, zorder=5)
+    ax3.barh([7.0], [0.15], height=0.46, color=C_NAVY, edgecolor='#0F172A', lw=0.55, zorder=3)
+    ax3.text(1.55, 7.0, f'{hg_mean_us:.1f} $\\mu$s (0% +tok, 0 leaks)',
+             va='center', ha='left', fontsize=5.7, fontweight='bold', color=C_NAVY, zorder=5)
 
-    ax3.set_xlim(0, 35.5)
+    ax3.set_xlim(0, 42.0)
     ax3.set_xticks([0, 10, 20, 30])
     ax3.set_xlabel('Mean Glossary Latency (s)')
     ax3.set_title('(c) Glossary Latency, +Tok & Leaks', fontweight='bold', pad=7)
-    ax3.grid(axis='x', linestyle=':', alpha=0.4)
+    ax3.grid(axis='x', linestyle=':', alpha=0.45)
     ax3.set_axisbelow(True)
 
     ax1.set_yticks(y_all)
@@ -695,7 +693,7 @@ def make_fig4_v3():
         ytick_objs[-2].set_color(C_TEAL)
         ytick_objs[-1].set_fontweight('bold')
         ytick_objs[-1].set_color(C_NAVY)
-    ax1.set_ylim(7.55, -0.58)
+    ax1.set_ylim(7.60, -0.60)
     ax2.tick_params(axis='y', left=False)
     ax3.tick_params(axis='y', left=False)
 
@@ -709,10 +707,10 @@ def make_fig4_v3():
         FancyBboxPatch((0, 0), 1, 1, facecolor=C_TEAL, edgecolor='#0F172A', lw=0.5, hatch='...',
                        label='*Progent+SQLMesh (6-LLM)'),
     ]
-    fig.legend(handles=legend_handles, loc='upper center', bbox_to_anchor=(0.52, 1.055),
-               ncol=4, frameon=False, handlelength=1.15, columnspacing=0.80, fontsize=6.7)
+    fig.legend(handles=legend_handles, loc='upper center', bbox_to_anchor=(0.52, 0.995),
+               ncol=4, frameon=False, handlelength=1.15, columnspacing=0.80, fontsize=6.6)
 
-    plt.tight_layout(w_pad=0.65)
+    fig.tight_layout(rect=[0.0, 0.0, 1.0, 0.915], w_pad=0.65)
     save_both(fig, 'fig_caliber_traps')
 
 

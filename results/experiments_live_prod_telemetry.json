@@ -126,7 +126,7 @@
         "tables": 98
       },
       {
-        "schema": "amz_ops_db",
+        "schema": "warehouse_ops_db",
         "tables": 42
       },
       {
